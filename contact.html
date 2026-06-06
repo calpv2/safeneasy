@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Safe'N Easy Movers</title>
+<meta name="description" content="Plan your Brisbane move with Safe'N Easy Movers. Free, no-obligation quotes. Call or email the owner directly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d2a52;        /* deep brand navy */
+  --navy-2:#123a6e;
+  --blue:#1b56b0;        /* primary blue (logo "Safe'N Easy") */
+  --blue-2:#2f7ff0;      /* bright accent (logo "Easy") */
+  --blue-3:#5aa0ff;
+  --ink:#0f1c30;
+  --muted:#5a6478;
+  --paper:#f3f7fc;
+  --white:#ffffff;
+  --line:rgba(13,42,82,.10);
+  --shadow:0 18px 44px rgba(13,42,82,.14);
+  --radius:22px;
+  --maxw:1240px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;margin:0;}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+.blue{color:var(--blue);}
+.bright{color:var(--blue-2);}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-weight:800;font-size:16px;cursor:pointer;border:0;
+  padding:15px 26px;border-radius:14px;transition:.25s ease;white-space:nowrap;
+  font-family:"Plus Jakarta Sans",sans-serif;
+}
+.btn-primary{
+  background:linear-gradient(180deg,var(--blue-2),var(--blue));
+  color:#fff;box-shadow:0 14px 28px rgba(27,86,176,.32);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 36px rgba(27,86,176,.40);}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(6px);}
+.btn-ghost:hover{background:rgba(255,255,255,.24);transform:translateY(-2px);}
+.btn-dark{background:var(--navy);color:#fff;}
+.btn-dark:hover{background:var(--navy-2);transform:translateY(-2px);}
+
+/* ---------- nav ---------- */
+header.nav{
+  position:sticky;top:0;z-index:80;
+  background:rgba(243,247,252,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px;gap:18px;}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo img{height:44px;width:auto;}
+.nav-links{display:flex;align-items:center;gap:6px;}
+.nav-links a{
+  font-weight:700;font-size:15.5px;color:var(--ink);padding:9px 15px;border-radius:10px;
+  transition:.2s;position:relative;
+}
+.nav-links a:hover{color:var(--blue);}
+.nav-links a.active{color:var(--blue);}
+.nav-links a.active::after{
+  content:"";position:absolute;left:15px;right:15px;bottom:2px;height:2.5px;border-radius:3px;background:var(--blue-2);
+}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.socials{display:flex;gap:12px;color:var(--navy);}
+.socials svg{width:20px;height:20px;transition:.2s;}
+.socials a:hover svg{color:var(--blue-2);}
+.phone-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,var(--blue-2),var(--blue));color:#fff;
+  font-weight:800;font-size:15px;padding:11px 20px;border-radius:30px;
+  box-shadow:0 10px 22px rgba(27,86,176,.30);transition:.25s;
+}
+.phone-pill:hover{transform:translateY(-2px);}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px;}
+.burger span{width:26px;height:2.6px;background:var(--navy);border-radius:3px;transition:.3s;}
+
+/* sticky book tab */
+.book-tab{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:70;
+  writing-mode:vertical-rl;text-orientation:mixed;
+  background:linear-gradient(180deg,var(--blue-2),var(--blue));color:#fff;
+  font-weight:800;letter-spacing:.06em;font-size:13px;
+  padding:18px 9px;border-radius:12px 0 0 12px;cursor:pointer;
+  box-shadow:-6px 8px 22px rgba(13,42,82,.28);transition:.25s;
+}
+.book-tab:hover{padding-right:13px;}
+
+/* ---------- views ---------- */
+.view{display:none;animation:fade .5s ease;}
+.view.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:660px;display:flex;align-items:center;color:#fff;overflow:hidden;}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(8,22,44,.62),rgba(8,22,44,.40) 40%,rgba(8,22,44,.72)),
+    linear-gradient(120deg,rgba(27,86,176,.55),rgba(13,42,82,.30));
+}
+.hero-inner{position:relative;z-index:2;width:100%;padding:64px 0;}
+.hero h1{
+  font-size:clamp(42px,6vw,82px);line-height:1.03;font-weight:800;max-width:14ch;
+  text-shadow:0 4px 22px rgba(0,0,0,.35);
+}
+.hero p.sub{font-size:clamp(18px,2vw,25px);font-weight:600;margin:20px 0 26px;max-width:42ch;color:rgba(255,255,255,.96);}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:30px;font-weight:700;font-size:15px;}
+.trust span{display:inline-flex;align-items:center;gap:8px;}
+.trust .tk{color:var(--blue-3);font-weight:900;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px;}
+
+/* quote bar (glass) */
+.quotebar{
+  background:rgba(255,255,255,.16);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.32);border-radius:22px;
+  padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.20);max-width:980px;
+}
+.quotebar form{display:flex;gap:13px;align-items:stretch;}
+.quotebar .fld{flex:1;min-width:0;}
+.quotebar input{
+  width:100%;height:58px;padding:0 18px;border-radius:14px;font-size:16px;
+  border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.9);color:var(--ink);
+  font-family:inherit;
+}
+.quotebar input::placeholder{color:#6b7790;}
+.quotebar button{height:58px;}
+
+/* ---------- section shells ---------- */
+section{padding:84px 0;}
+.eyebrow{display:inline-block;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--blue);margin-bottom:14px;}
+.sec-title{font-size:clamp(32px,4.2vw,54px);line-height:1.06;font-weight:800;}
+.sec-sub{color:var(--muted);font-size:18px;line-height:1.7;max-width:680px;margin-top:16px;}
+.center{text-align:center;}
+.center .sec-sub{margin-left:auto;margin-right:auto;}
+
+/* reviews band */
+.reviews{background:linear-gradient(135deg,#fff,#eef4fc);}
+.rev-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 30px;box-shadow:var(--shadow);}
+.stars{color:#ffb400;font-size:24px;letter-spacing:2px;}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px;}
+.rev-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 26px rgba(13,42,82,.06);}
+.rev-card .stars{font-size:17px;}
+.rev-card p{color:var(--ink);font-size:16px;line-height:1.6;margin:12px 0 16px;}
+.rev-card .who{font-weight:800;color:var(--navy);font-size:15px;}
+.rev-card .who small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:2px;}
+
+/* michael */
+.michael{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;}
+.michael .photo{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);position:relative;}
+.michael .photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;}
+.michael .sig{margin-top:22px;font-family:"Bricolage Grotesque";font-size:26px;color:var(--blue);font-weight:700;}
+.michael p{color:var(--muted);font-size:18px;line-height:1.8;margin:16px 0 0;}
+.badge-float{
+  position:absolute;left:-18px;bottom:24px;background:#fff;border-radius:16px;padding:14px 18px;
+  box-shadow:var(--shadow);font-weight:800;color:var(--navy);font-size:15px;display:flex;gap:10px;align-items:center;
+}
+.badge-float b{color:var(--blue);font-size:22px;}
+
+/* dark why section */
+.dark{background:linear-gradient(140deg,var(--navy),#0a1f3d);color:#eaf2ff;}
+.dark .eyebrow{color:var(--blue-3);}
+.dark .sec-sub{color:#aebfd9;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;}
+.why-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;
+  padding:28px 26px;transition:.3s;
+}
+.why-card:hover{transform:translateY(-6px);border-color:var(--blue-2);box-shadow:0 16px 40px rgba(47,127,240,.22);}
+.why-ico{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,rgba(47,127,240,.3),rgba(27,86,176,.18));font-size:26px;margin-bottom:16px;}
+.why-card h3{font-size:21px;margin-bottom:8px;}
+.why-card p{color:#aebfd9;font-size:16px;line-height:1.65;margin:0;}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:48px;counter-reset:s;}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 22px 24px;box-shadow:0 10px 24px rgba(13,42,82,.05);}
+.step .n{width:46px;height:46px;border-radius:12px;background:linear-gradient(180deg,var(--blue-2),var(--blue));color:#fff;
+  font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.step h4{font-size:18px;margin-bottom:6px;}
+.step p{color:var(--muted);font-size:15px;line-height:1.55;margin:0;}
+.simple-line{text-align:center;font-family:"Bricolage Grotesque";font-weight:700;font-size:28px;color:var(--blue);margin-top:34px;}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;}
+.svc{
+  position:relative;border-radius:20px;overflow:hidden;min-height:230px;display:flex;align-items:flex-end;
+  color:#fff;box-shadow:var(--shadow);
+}
+.svc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,42,82,.05),rgba(13,42,82,.82));z-index:1;}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s;}
+.svc:hover img{transform:scale(1.06);}
+.svc .lab{position:relative;z-index:2;padding:24px;}
+.svc .lab h3{font-size:23px;}
+.svc .lab span{font-size:14px;color:rgba(255,255,255,.85);font-weight:600;}
+.svc-plain{background:linear-gradient(150deg,var(--blue),var(--navy));}
+.svc-plain::before{display:none;}
+
+/* feature (piano / heavy) */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;}
+.feature.rev{direction:rtl;}
+.feature.rev>*{direction:ltr;}
+.feature .img{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);}
+.feature .img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;}
+.ticks{list-style:none;padding:0;margin:24px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ticks li{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--ink);font-size:16px;}
+.ticks .tk{color:var(--blue-2);font-weight:900;flex-shrink:0;}
+.heavy-list{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:12px;}
+.heavy-list li{background:#fff;border:1px solid var(--line);border-radius:30px;padding:11px 20px;font-weight:700;color:var(--navy);box-shadow:0 6px 16px rgba(13,42,82,.05);}
+.gallery3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;}
+.gallery3 img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;border-radius:18px;box-shadow:var(--shadow);}
+
+/* faq */
+.faq{max-width:880px;margin:48px auto 0;}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden;box-shadow:0 8px 20px rgba(13,42,82,.04);}
+.qa button{width:100%;text-align:left;background:none;border:0;padding:22px 24px;font-family:"Bricolage Grotesque";
+  font-weight:700;font-size:19px;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+.qa .ic{flex-shrink:0;width:28px;height:28px;border-radius:8px;background:rgba(47,127,240,.12);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;transition:.3s;}
+.qa.open .ic{transform:rotate(45deg);background:var(--blue-2);color:#fff;}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.qa .ans p{padding:0 24px 22px;margin:0;color:var(--muted);font-size:16.5px;line-height:1.75;}
+
+/* CTA band */
+.cta-band{background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;text-align:center;border-radius:28px;padding:64px 30px;box-shadow:var(--shadow);}
+.cta-band h2{font-size:clamp(32px,4.5vw,56px);font-weight:800;}
+.cta-band p{font-size:19px;color:rgba(255,255,255,.92);margin:16px auto 28px;max-width:620px;line-height:1.7;}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+/* about hero */
+.about-hero{background:linear-gradient(140deg,var(--navy),#0a1f3d);color:#fff;border-radius:0;}
+.about-hero h1{font-size:clamp(40px,6vw,76px);line-height:1.02;font-weight:800;}
+.values{list-style:none;padding:0;margin:30px 0 0;max-width:760px;}
+.values li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:16px;
+  padding:18px 20px;margin-bottom:14px;font-size:17px;line-height:1.6;color:#cfdcf2;}
+.values li b{color:#fff;}
+.about-gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px;}
+.about-gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;box-shadow:var(--shadow);}
+
+/* contact */
+.contact-card{background:linear-gradient(135deg,#fff,#eef4fc);border:1px solid var(--line);border-radius:28px;
+  padding:60px 40px;box-shadow:var(--shadow);text-align:center;max-width:1040px;margin:0 auto;}
+.contact-card h1{font-size:clamp(38px,5.5vw,72px);line-height:1.04;font-weight:800;}
+.contact-card .lead{font-size:19px;color:var(--muted);line-height:1.7;margin:18px auto 8px;max-width:620px;}
+.contact-links{font-size:19px;margin:14px 0 8px;}
+.contact-links a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;}
+.note{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(47,127,240,.18);
+  border-radius:16px;padding:15px 22px;margin:22px auto 30px;font-weight:700;color:var(--navy);box-shadow:0 8px 18px rgba(47,127,240,.08);}
+.areas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px;}
+.areas span{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 18px;font-weight:700;color:var(--navy);font-size:14.5px;}
+
+/* quote wizard */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal.open{display:flex;}
+.modal-bg{position:absolute;inset:0;background:rgba(8,20,40,.6);backdrop-filter:blur(4px);}
+.modal-card{position:relative;z-index:2;background:#fff;border-radius:26px;width:100%;max-width:620px;
+  padding:40px 38px;box-shadow:0 30px 70px rgba(8,20,40,.45);max-height:92vh;overflow:auto;animation:pop .35s ease;}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97);}to{opacity:1;transform:none;}}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#eef3fb;border:0;font-size:24px;color:var(--navy);cursor:pointer;line-height:1;z-index:6;transition:.2s;}
+.modal-close:hover{background:#dfe9f7;}
+.wz-prog{display:flex;gap:6px;margin-bottom:22px;padding-right:46px;}
+.wz-prog i{flex:1;height:6px;border-radius:6px;background:#e3ebf5;transition:.3s;}
+.wz-prog i.on{background:linear-gradient(90deg,var(--blue-2),var(--blue));}
+.wz-step{display:none;}
+.wz-step.active{display:block;animation:fade .35s;}
+.wz-step h3{font-size:27px;font-weight:800;margin-bottom:8px;color:var(--navy);}
+.wz-step .hint{color:var(--muted);font-size:15px;margin-bottom:22px;}
+.opt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.opt{border:2px solid var(--line);border-radius:14px;padding:18px 16px;cursor:pointer;font-weight:700;color:var(--navy);
+  display:flex;align-items:center;gap:12px;transition:.2s;background:#fff;font-size:16px;}
+.opt .e{font-size:24px;}
+.opt:hover{border-color:var(--blue-3);background:#f5f9ff;}
+.opt.sel{border-color:var(--blue-2);background:#eef5ff;box-shadow:0 8px 20px rgba(47,127,240,.16);}
+.wz-field{margin-bottom:16px;}
+.wz-field label{display:block;font-weight:700;color:var(--navy);margin-bottom:7px;font-size:14.5px;}
+.wz-field input{width:100%;height:52px;border:1px solid var(--line);border-radius:12px;padding:0 16px;font-size:16px;font-family:inherit;}
+.wz-field input:focus{outline:none;border-color:var(--blue-2);box-shadow:0 0 0 3px rgba(47,127,240,.16);}
+.wz-nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;}
+.wz-back{background:none;border:0;color:var(--muted);font-weight:700;cursor:pointer;font-size:15px;}
+.wz-done{text-align:center;padding:14px 0;}
+.wz-done .big{font-size:64px;line-height:1;}
+.wz-done h3{margin:14px 0 6px;}
+
+/* footer */
+footer{background:linear-gradient(140deg,#0a1f3d,var(--navy));color:#cfdcf2;padding:60px 0 30px;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;}
+footer img.flogo{height:54px;margin-bottom:16px;}
+footer h4{color:#fff;font-size:16px;margin-bottom:16px;letter-spacing:.04em;}
+footer a,footer p{color:#aebfd9;font-size:15px;line-height:2;}
+footer a:hover{color:#fff;}
+.foot-bot{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px;color:#8aa0c4;}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .why-grid,.svc-grid,.rev-grid{grid-template-columns:1fr 1fr;}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .michael,.feature{grid-template-columns:1fr;gap:30px;}
+  .feature.rev{direction:ltr;}
+  .about-gal{grid-template-columns:1fr 1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:760px){
+  .nav-links,.socials{display:none;}
+  .burger{display:flex;}
+  .nav-links.open{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;
+    background:#fff;padding:14px;gap:4px;box-shadow:var(--shadow);border-bottom:1px solid var(--line);}
+  .nav-links.open a{padding:14px;border-radius:10px;}
+  .quotebar form{flex-direction:column;}
+  .why-grid,.svc-grid,.rev-grid,.steps,.about-gal,.gallery3,.ticks,.opt-grid{grid-template-columns:1fr;}
+  section{padding:60px 0;}
+  .hero{min-height:600px;}
+  .book-tab{display:none;}
+  .phone-pill .pn{display:none;}
+  .phone-pill{padding:11px;border-radius:50%;}
+  .phone-pill svg{width:18px;height:18px;}
+  .nav-inner{gap:10px;}
+  .logo img{height:38px;}
+  .michael .badge-float{left:12px;}
+  .contact-card{padding:40px 22px;}
+  .modal-card{padding:30px 22px;}
+}
+
+/* --- centered hero --- */
+.hero .wrap{text-align:center;}
+.hero h1{margin-left:auto;margin-right:auto;}
+.hero p.sub{margin-left:auto;margin-right:auto;}
+.hero .trust{justify-content:center;}
+.hero-cta{justify-content:center;}
+.hero .quotebar{margin-left:auto;margin-right:auto;}
+.hero .quotebar form{text-align:left;}
+/* --- about hero: text left, images right on desktop --- */
+.about-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;}
+.about-hero-gal{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.about-hero-gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;box-shadow:var(--shadow);}
+@media(max-width:980px){
+  .about-hero-grid{grid-template-columns:1fr;gap:32px;}
+  .about-hero-gal{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!--   📸  EDIT YOUR PHOTOS HERE  —  this is the only place you      -->
+<!--       need to touch to change the images on this page.          -->
+<!--                                                                  -->
+<!--   • Photos live in the "pictures" folder.                       -->
+<!--   • To swap a logo: change the file name inside the quotes.     -->
+<!-- ============================================================ -->
+<script>
+window.SITE_IMAGES = {
+  logo:        "pictures/logo.png",   // top-left navigation logo
+  footerLogo:  "pictures/logo.png",   // logo in the footer
+};
+</script>
+<!-- ============ end of photo settings ============ -->
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo"><img id="navLogo" src="pictures/logo.png" alt="Brisbane Removalists Logo"></a>
+    <nav class="nav-links" id="navlinks">
+      <a data-nav="home" href="index.html">Home</a>
+      <a data-nav="about" href="about.html">About</a>
+      <a data-nav="contact" href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div class="socials">
+        <a href="https://www.facebook.com/share/18oGHSNTZ8/?mibextid=wwXIfr" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+      </div>
+      <a class="phone-pill" href="tel:0435 195 099">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z"/></svg>
+        <span class="pn">0435 195 099</span>
+      </a>
+      <button class="burger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="book-tab" onclick="openQuote()">BOOK US NOW!</div>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="contact-card">
+        <span class="eyebrow">Contact</span>
+        <h1>Let's Plan Your <span class="bright">Brisbane Move</span></h1>
+        <p class="lead"><strong>Ready to move?</strong> Fill in your details and our friendly team will get back to you within a few hours to confirm your quote and answer any questions.</p>
+        <div class="contact-links">Prefer a quick chat? <a href="tel:0435 195 099">0435 195 099</a> or <a href="mailto:Safeandeasyinfo@gmail.com">Safeandeasyinfo@gmail.com</a></div>
+        <div class="note">💡 Booking with us is always free and comes with no obligation.</div>
+        <div class="quotebar" style="background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);max-width:100%;">
+          <form onsubmit="startQuote(event)">
+            <div class="fld"><input id="c-from" type="text" placeholder="Pick up Address" required style="background:#f6f9fd;border-color:var(--line);"></div>
+            <div class="fld"><input id="c-to" type="text" placeholder="Destination Address" required style="background:#f6f9fd;border-color:var(--line);"></div>
+            <button type="submit" class="btn btn-primary">Get My Free Quote Now</button>
+          </form>
+        </div>
+        <div class="areas">
+          <span>Brisbane</span><span>Gold Coast</span><span>Sunshine Coast</span><span>Ipswich</span><span>Logan</span><span>Redlands</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- ============ QUOTE WIZARD ============ -->
+<div class="modal" id="quoteModal">
+  <div class="modal-bg" onclick="closeQuote()"></div>
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeQuote()">&times;</button>
+    <div class="wz-prog"><i class="on"></i><i></i><i></i><i></i></div>
+
+    <div class="wz-step active" data-step="1">
+      <h3>Where are you moving?</h3>
+      <p class="hint">Tell us the pick-up and destination addresses.</p>
+      <div class="wz-field"><label>Pick up address</label><input id="q-from" required type="text" placeholder="e.g. New Farm, QLD"></div>
+      <div class="wz-field"><label>Delivery address</label><input id="q-to" required type="text" placeholder="e.g. Chermside, QLD"></div>
+      <div class="wz-nav"><span></span><button class="btn btn-primary" onclick="next(2)">Continue</button></div>
+    </div>
+
+    <div class="wz-step" data-step="2">
+      <h3>What's the size of your move?</h3>
+      <p class="hint">Pick the option that's closest — we'll confirm the details with you.</p>
+      <div class="opt-grid" id="sizeOpts">
+        <div class="opt" onclick="pick(this,'size','A few items')"><span class="e">📦</span> A few items</div>
+        <div class="opt" onclick="pick(this,'size','Piano')"><span class="e">🎹</span> Piano</div>
+        <div class="opt" onclick="pick(this,'size','1 bedroom')"><span class="e">🛏️</span> 1 bedroom</div>
+        <div class="opt" onclick="pick(this,'size','2 bedroom')"><span class="e">🏠</span> 2 bedroom</div>
+        <div class="opt" onclick="pick(this,'size','3 bedroom')"><span class="e">🏡</span> 3 bedroom</div>
+        <div class="opt" onclick="pick(this,'size','4 bedroom')"><span class="e">🏘️</span> 4 bedroom</div>
+        <div class="opt" onclick="pick(this,'size','5+ bedroom')"><span class="e">🏰</span> 5+ bedroom</div>
+      </div>
+      <div class="wz-nav"><button class="wz-back" onclick="next(1)">← Back</button><button class="btn btn-primary" onclick="next(3)">Continue</button></div>
+    </div>
+
+    <div class="wz-step" data-step="3">
+      <h3>Best way to contact you?</h3>
+      <p class="hint">How would you like us to send your Moving Plan?</p>
+      <div class="opt-grid">
+        <div class="opt" onclick="pick(this,'contact','SMS')"><span class="e">💬</span> SMS</div>
+        <div class="opt" onclick="pick(this,'contact','Call')"><span class="e">📞</span> Call</div>
+        <div class="opt" onclick="pick(this,'contact','Email')"><span class="e">✉️</span> Email</div>
+      </div>
+      <div class="wz-field" style="margin-top:20px;"><label>Your name</label><input id="q-name" required type="text" placeholder="e.g. John Smith"></div>
+      <div class="wz-field"><label>Phone</label><input id="q-phone" required type="tel" placeholder="e.g. 0412 345 678"></div>
+      <div class="wz-field"><label>Email</label><input id="q-email" required type="email" placeholder="e.g. john@example.com"></div>
+      <div class="wz-field"><label>Preferred move day <span style="color:var(--muted);font-weight:600;">(optional)</span></label><input id="q-date" type="date"></div>
+      <div class="wz-nav"><button class="wz-back" onclick="next(2)">← Back</button><button class="btn btn-primary" id="q-submit" onclick="next(4)">Get My Moving Plan</button></div>
+    </div>
+
+    <div class="wz-step" data-step="4">
+      <div class="wz-done">
+        <div class="big">✅</div>
+        <h3>Thanks — you're all set!</h3>
+        <p class="hint" id="doneMsg">Michael will be in touch shortly with your Moving Plan.</p>
+        <button class="btn btn-primary" onclick="closeQuote()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img id="footerLogo" class="flogo" src="" alt="Safe'N Easy Movers">
+        <p>Local removals made safe and easy. A genuine Brisbane business — deal directly with the owner, every time.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a><br>
+        <a href="about.html">About</a><br>
+        <a href="contact.html">Contact</a><br>
+        <a onclick="openQuote()" style="cursor:pointer;">Get a Quote</a>
+      </div>
+      <div>
+        <h4>Get In Touch</h4>
+        <a href="tel:0435 195 099">0435 195 099</a><br>
+        <a href="mailto:Safeandeasyinfo@gmail.com">Safeandeasyinfo@gmail.com</a><br>
+        <p style="margin-top:8px;">Brisbane · Gold Coast · Sunshine Coast · Ipswich · Logan · Redlands</p>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span id="yr"></span> Safe'N Easy Movers. All rights reserved.</span>
+      <span>Local Removals Made Safe and Easy.</span>
+    </div>
+  </div>
+</footer>
+<script>
+/* ---- nav / views ---- */
+function go(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.remove('active'));
+  document.getElementById(v).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.nav===v));
+  document.getElementById('navlinks').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMenu(){document.getElementById('navlinks').classList.toggle('open');}
+
+/* ---- faq ---- */
+const FAQ=[
+ ["Can you take apart and reassemble beds?","Yes. We can assist with basic furniture disassembly and reassembly, including beds, dining tables and other household furniture. If you have something specific, just let us know before moving day and we'll advise what's possible."],
+ ["Can you move a piano upstairs or downstairs?","In many cases, yes. Every piano move is different, so we'll assess the access, stairs and any potential challenges beforehand to make sure the move can be completed safely. If you're unsure, simply send us a few photos and we'll point you in the right direction."],
+ ["Do I need to be present during the move?","Ideally, yes. We recommend being available at the start of the move and when we arrive at the destination. If that's not possible, let us know beforehand and we'll discuss the best option."],
+ ["How far in advance should I book?","The earlier the better, especially during weekends, end-of-month periods and busy seasons. That said, if you need help on short notice, get in touch and we'll do our best to fit you in."],
+ ["Do your rates change on weekends?","No. We operate 7 days a week and our rates remain the same regardless of the day you book. Whether you're moving on a Monday or a Sunday, you'll receive the same great service at the same rate."],
+ ["Will I be dealing directly with Michael?","Yes. From your initial enquiry through to booking, you'll be dealing directly with Michael, the owner of Safe'N Easy Movers. No call centres. No being passed between departments — just straightforward communication from start to finish."],
+ ["What areas do you service?","We service Brisbane, Gold Coast, Sunshine Coast, Ipswich, Logan, Redlands and surrounding areas. We also assist with selected interstate moves."],
+ ["Can you help with packing?","Yes. We can assist with packing services before your move and can also help with packing materials if required. If you'd prefer to do the packing yourself, we're happy to provide guidance on the best way to prepare for moving day."],
+ ["What happens if my settlement date changes?","We understand that property settlements and moving dates don't always go to plan. If your date changes, simply let us know as soon as possible and we'll do our best to accommodate the new schedule."]
+];
+const faqEl=document.getElementById('faq');
+if(faqEl) FAQ.forEach(([q,a])=>{
+  const d=document.createElement('div');d.className='qa';
+  d.innerHTML=`<button onclick="this.parentNode.classList.toggle('open');var an=this.nextElementSibling;an.style.maxHeight=this.parentNode.classList.contains('open')?an.scrollHeight+'px':0;">${q}<span class="ic">+</span></button><div class="ans"><p>${a}</p></div>`;
+  faqEl.appendChild(d);
+});
+
+/* ---- quote wizard ---- */
+const Q={from:'',to:'',size:'',contact:''};
+function openQuote(){document.getElementById('quoteModal').classList.add('open');gotoStep(1);}
+function closeQuote(){document.getElementById('quoteModal').classList.remove('open');}
+function startQuote(e){
+  e.preventDefault();
+  const f=document.getElementById('h-from')||{},t=document.getElementById('h-to')||{};
+  const cf=document.getElementById('c-from'),ct=document.getElementById('c-to');
+  Q.from=(e.target.querySelector('input')||{}).value||'';
+  const ins=e.target.querySelectorAll('input');Q.from=ins[0].value;Q.to=ins[1].value;
+  openQuote();
+  document.getElementById('q-from').value=Q.from;
+  document.getElementById('q-to').value=Q.to;
+  gotoStep(2);
+}
+function gotoStep(n){
+  document.querySelectorAll('.wz-step').forEach(s=>s.classList.toggle('active',+s.dataset.step===n));
+  document.querySelectorAll('.wz-prog i').forEach((i,idx)=>i.classList.toggle('on',idx<n));
+}
+const QUOTE_ENDPOINT="https://script.google.com/macros/s/AKfycbx_b2jbGmc_fiyk8-LPys8WkAXg3EVYc2rYRQd70oCntHi3Ci4EiTYLuh2h1gtXU63VPw/exec";
+function mark(el){el.style.borderColor='#e23744';el.style.boxShadow='0 0 0 3px rgba(226,55,68,.18)';el.addEventListener('input',function h(){el.style.borderColor='';el.style.boxShadow='';el.removeEventListener('input',h);});}
+function next(n){
+  // Step 1 -> 2: require both addresses
+  if(n===2){
+    const f=document.getElementById('q-from'), t=document.getElementById('q-to');
+    let ok=true; [f,t].forEach(x=>{x.style.borderColor='';x.style.boxShadow='';});
+    if(!f.value.trim()){ok=false;mark(f);}
+    if(!t.value.trim()){ok=false;mark(t);}
+    if(!ok) return;
+    Q.from=f.value; Q.to=t.value;
+  }
+  // Step 2 -> 3: require a move size
+  if(n===3 && !Q.size){ alert('Please choose the size of your move.'); return; }
+  // Step 3 -> 4: validate, then send to Safe'N Easy
+  if(n===4){
+    const name=document.getElementById('q-name'), phone=document.getElementById('q-phone'), email=document.getElementById('q-email');
+    let ok=true; [name,phone,email].forEach(x=>{x.style.borderColor='';x.style.boxShadow='';});
+    if(!Q.contact){ ok=false; alert("Please choose how you'd like us to contact you."); }
+    if(!name.value.trim()){ ok=false; mark(name); }
+    if(!phone.value.trim()){ ok=false; mark(phone); }
+    if(!email.value.trim() || !/^\S+@\S+\.\S+$/.test(email.value)){ ok=false; mark(email); }
+    if(!ok) return;
+    const date=(document.getElementById('q-date')||{}).value||'';
+    const msg=`We'll send your Moving Plan for the ${Q.size||'requested'} move via ${Q.contact||'your preferred method'} shortly.`;
+    document.getElementById('doneMsg').textContent='Michael will be in touch shortly. '+msg;
+    // POST the enquiry to the Google Apps Script web app
+    const data=new URLSearchParams({
+      name:name.value.trim(),
+      email:email.value.trim(),
+      phone:phone.value.trim(),
+      fromSuburb:Q.from||'',
+      toSuburb:Q.to||'',
+      moveType:Q.size||'',
+      date:date,
+      contactMethod:Q.contact||''
+    });
+    const btn=document.getElementById('q-submit'); const orig=btn?btn.textContent:'';
+    if(btn){btn.disabled=true;btn.textContent='Sending…';}
+    fetch(QUOTE_ENDPOINT,{method:'POST',mode:'no-cors',body:data})
+      .catch(function(){})
+      .finally(function(){ if(btn){btn.disabled=false;btn.textContent=orig;} gotoStep(4); });
+    return;
+  }
+  gotoStep(n);
+}
+function pick(el,key,val){
+  Q[key]=val;
+  el.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+}
+/* ---- apply logos from the SITE_IMAGES settings at the top of the file ---- */
+(function applySiteImages(){
+  var I = window.SITE_IMAGES || {};
+  function setSrc(id, src){
+    var el = document.getElementById(id);
+    if(el && src){ el.src = src; el.onerror = function(){ this.style.display='none'; }; }
+  }
+  setSrc('navLogo', I.logo);
+  setSrc('footerLogo', I.footerLogo);
+})();
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
